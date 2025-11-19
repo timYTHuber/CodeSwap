@@ -1,0 +1,71 @@
+{
+  "name": "codeswap",
+  "displayName": "CodeSwap",
+  "description": "VSCode extension for swapping project files with a partner at specified intervals",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.74.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onCommand:codeswap.startSwap",
+    "onCommand:codeswap.stopSwap"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeswap.startSwap",
+        "title": "Start CodeSwap Session"
+      },
+      {
+        "command": "codeswap.stopSwap",
+        "title": "Stop CodeSwap Session"
+      }
+    ],
+    "configuration": {
+      "title": "CodeSwap",
+      "properties": {
+        "codeswap.swapInterval": {
+          "type": "number",
+          "default": 30,
+          "description": "Time interval in minutes for swapping files"
+        },
+        "codeswap.myBranch": {
+          "type": "string",
+          "default": "my-branch",
+          "description": "Your branch name in the shared Git repository"
+        },
+        "codeswap.partnerBranch": {
+          "type": "string",
+          "default": "partner-branch",
+          "description": "Partner's branch name in the shared Git repository"
+        },
+        "codeswap.remoteName": {
+          "type": "string",
+          "default": "origin",
+          "description": "Git remote name for the shared repository"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.74.0",
+    "@types/glob": "^8.1.0",
+    "@types/mocha": "^10.0.1",
+    "@types/node": "16.x",
+    "eslint": "^8.34.0",
+    "glob": "^8.1.0",
+    "mocha": "^10.2.0",
+    "typescript": "^4.9.5"
+  }
+}
